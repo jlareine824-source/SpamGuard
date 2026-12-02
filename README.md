@@ -1,3 +1,6 @@
+# MEMBRE DU GROUPE
+NGOBOGO JULIE ITT3IR
+MESSI ATANGANA ITT3RC
 # SpamGuard
 
 Détection de SMS frauduleux avec un pipeline scikit-learn exposé par FastAPI.
