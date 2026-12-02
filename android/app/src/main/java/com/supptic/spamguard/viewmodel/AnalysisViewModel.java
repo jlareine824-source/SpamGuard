@@ -13,7 +13,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public final class AnalysisViewModel extends ViewModel {
-    private final SpamGuardRepository repository = new SpamGuardRepository();
+    private final SpamGuardRepository repository = SpamGuardRepository.getInstance();
     private final MutableLiveData<UiState<AnalysisResponse>> state =
             new MutableLiveData<>(UiState.idle());
     private Call<AnalysisResponse> activeCall;
@@ -37,6 +37,7 @@ public final class AnalysisViewModel extends ViewModel {
                 }
                 AnalysisResponse result = response.body();
                 if (response.isSuccessful() && result != null && result.hasValidContract()) {
+                    repository.recordAnalysis(text, result);
                     state.setValue(UiState.success(result));
                 } else if (response.isSuccessful()) {
                     state.setValue(UiState.error(

@@ -13,7 +13,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public final class ModelInfoViewModel extends ViewModel {
-    private final SpamGuardRepository repository = new SpamGuardRepository();
+    private final SpamGuardRepository repository = SpamGuardRepository.getInstance();
     private final MutableLiveData<UiState<ModelMetrics>> state =
             new MutableLiveData<>(UiState.idle());
     private Call<ModelMetrics> activeCall;
