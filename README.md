@@ -64,20 +64,13 @@ et disparaît à la fermeture complète de l’application.
 
 Les sources Java et ressources de l’écran se trouvent sous
 `android/app/src/main/`. Elles utilisent les contrats de `Analyse`,
-`ReponseAnalyse` et `AnalyseViewModel` décrits dans le TP Partie 2. Le projet
-Android Studio initial et les couches réseau/référentiel de l’étudiant B ne
-figuraient pas dans le dépôt au démarrage ; créer le projet `Empty Views
-Activity` demandé par le TP puis intégrer ces sources après la fusion de
-`feature/android-network`. Pour brancher l’écran :
-
-1. Ajouter une entrée `action_historique` dans `res/menu/menu_main.xml` et
-   ouvrir `HistoriqueActivity` avec un `Intent` dans le listener de la barre
-   d’outils.
-2. Déclarer `.ui.HistoriqueActivity` dans `AndroidManifest.xml` avec
-   `android:exported="false"` et
-   `android:parentActivityName=".ui.MainActivity"`.
-3. Ajouter les dépendances AppCompat, Material Components, Lifecycle et
-   RecyclerView du TP Partie 2.
+`ReponseAnalyse` et `AnalyseViewModel` décrits dans le TP Partie 2. L’entrée
+Historique est branchée depuis la barre d’outils et l’activité est déclarée
+dans le manifeste. Les enregistrements et la commande pour vider l’historique
+utilisent `SpamGuardRepository`; fusionner d’abord la branche
+`feature/android-network`, qui fournit ce dépôt ainsi que l’enregistrement de
+chaque réponse réussie. L’historique est conservé en mémoire pendant la session,
+pas après la fermeture complète de l’application.
 
 ## Questions de cours
 
@@ -91,21 +84,13 @@ Activity` demandé par le TP puis intégrer ces sources après la fusion de
 
 ## GitHub
 
-Après avoir configuré un dépôt GitHub vide comme `origin`, suivre le flux du TP :
-
 ```powershell
-git add .
-git commit -m "chore: structure du projet et dataset SMS Spam Collection"
-git branch -M main
-git push -u origin main
-git checkout -b develop
-git push -u origin develop
-git checkout -b feature/ml-training
+git add android
+git diff --cached --check
+git commit -m "feat(android): écran historique des analyses"
+git push -u origin feature/android-historique
 ```
 
-Après validation du modèle, ouvrir une Pull Request
-`feature/ml-training` → `develop`. Faire ensuite de même avec
-`feature/api`, puis `feature/android-historique` après la fusion des couches
-Android de l’étudiant B. Les branches et Pull Requests doivent être créées sur
-le dépôt GitHub du binôme ; aucun dépôt distant n’était configuré dans ce
-dossier au moment de la préparation.
+Ouvrir ensuite une Pull Request `feature/android-historique` → `develop`.
+Résoudre les éventuels conflits avec les branches Android de l’étudiant B en
+gardant les deux entrées de menu et les deux activités dans le manifeste.

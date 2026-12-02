@@ -76,10 +76,6 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, HistoriqueActivity.class));
             return true;
         }
-        if (item.getItemId() == R.id.action_modele) {
-            startActivity(new Intent(this, ModeleActivity.class));
-            return true;
-        }
         return super.onOptionsItemSelected(item);
     }
 }
