@@ -14,3 +14,9 @@ spamguardApiBaseUrl=http://192.168.1.10:8000/
 
 The FastAPI server must be running and listening on port 8000. Local HTTP is
 enabled for this development setup.
+
+The Android feature branches are stacked so each step builds on the previous
+one: `feature/android-network` → `develop`,
+`feature/android-analyse` → `feature/android-network`, then
+`feature/android-modele` → `feature/android-analyse`. After merging a parent
+branch, retarget the next pull request to `develop`.
