@@ -1,6 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Android : fichiers fabriqués automatiquement, inutiles sur GitHub
 .gradle/
 **/build/
 local.properties
-.idea/
-*.iml
+
+# Divers
 .DS_Store
+*.log

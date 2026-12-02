@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="titre_historique">Historique</string>
+    <string name="historique_vide_titre">Aucune analyse</string>
+    <string name="historique_vide_message">Les SMS analysés apparaîtront ici.</string>
+    <string name="vider">Vider l’historique</string>
+    <string name="historique_verdict_spam">Arnaque probable</string>
+    <string name="historique_verdict_fiable">Message fiable</string>
+    <string name="historique_heure_format">· %1$s</string>
+    <string name="historique_pourcentage_format">%1$d %%</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="history_primary">#1E3A8A</color>
+    <color name="history_on_primary">#FFFFFF</color>
+    <color name="history_surface">#FFFFFF</color>
+    <color name="history_background">#F8FAFC</color>
+    <color name="history_text_primary">#0F172A</color>
+    <color name="history_text_secondary">#64748B</color>
+    <color name="history_danger">#B91C1C</color>
+    <color name="history_danger_container">#FEE2E2</color>
+    <color name="history_safe">#15803D</color>
+    <color name="history_safe_container">#DCFCE7</color>
+</resources>

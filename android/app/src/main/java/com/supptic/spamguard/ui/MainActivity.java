@@ -1,12 +1,16 @@
-package com.supptic.spamguard;
+package com.supptic.spamguard.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
-import com.supptic.spamguard.ui.analysis.AnalysisFragment;
+import com.supptic.spamguard.R;
 import com.supptic.spamguard.databinding.ActivityMainBinding;
+import com.supptic.spamguard.ui.analysis.AnalysisFragment;
 import com.supptic.spamguard.ui.model.ModelInfoFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -58,5 +62,20 @@ public class MainActivity extends AppCompatActivity {
         }
         binding.toolbar.setTitle(titleResource);
         return true;
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_historique) {
+            startActivity(new Intent(this, HistoriqueActivity.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
