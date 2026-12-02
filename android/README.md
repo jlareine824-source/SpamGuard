@@ -3,6 +3,13 @@
 Open the `android` directory in Android Studio and run the `app` configuration.
 The project targets Java and supports Android 7.0 (API 24) and later.
 
+The app provides SMS analysis, a model-metrics screen, and a session-only
+analysis history. Start the API from the repository root before testing:
+
+```powershell
+python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
 The default API URL is `http://10.0.2.2:8000/`, which reaches the host computer
 from the Android emulator. For a physical device, add the following property to
 `android/gradle.properties`, using the computer's address on the same Wi-Fi
