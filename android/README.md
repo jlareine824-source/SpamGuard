@@ -4,7 +4,9 @@ Open the `android` directory in Android Studio and run the `app` configuration.
 The project targets Java and supports Android 7.0 (API 24) and later.
 
 The app provides SMS analysis, a model-metrics screen, and a session-only
-analysis history. Start the API from the repository root before testing:
+analysis history. The analysis screen also includes sample messages, a visual
+spam score, a near-threshold human-review warning, and tailored safety guidance.
+Start the API from the repository root before testing:
 
 ```powershell
 python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000

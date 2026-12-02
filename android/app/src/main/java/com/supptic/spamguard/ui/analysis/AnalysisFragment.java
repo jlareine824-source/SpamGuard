@@ -41,6 +41,19 @@ public final class AnalysisFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(AnalysisViewModel.class);
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
         binding.analyzeButton.setOnClickListener(ignored -> submitMessage());
+        binding.exampleSpamButton.setOnClickListener(
+                ignored -> fillExample(R.string.example_spam)
+        );
+        binding.exampleHamButton.setOnClickListener(
+                ignored -> fillExample(R.string.example_ham)
+        );
+    }
+
+    private void fillExample(int exampleResource) {
+        binding.messageInput.setText(exampleResource);
+        binding.messageInputLayout.setError(null);
+        binding.errorMessage.setVisibility(View.GONE);
+        binding.resultCard.setVisibility(View.GONE);
     }
 
     private void submitMessage() {
@@ -48,6 +61,8 @@ public final class AnalysisFragment extends Fragment {
                 ? ""
                 : binding.messageInput.getText().toString().trim();
         binding.messageInputLayout.setError(null);
+        binding.errorMessage.setVisibility(View.GONE);
+        binding.resultCard.setVisibility(View.GONE);
         if (text.isEmpty()) {
             binding.messageInputLayout.setError(getString(R.string.message_required));
             return;
@@ -56,10 +71,13 @@ public final class AnalysisFragment extends Fragment {
     }
 
     private void render(UiState<AnalysisResponse> state) {
+        boolean loading = state.getStatus() == UiState.Status.LOADING;
         binding.loadingIndicator.setVisibility(
-                state.getStatus() == UiState.Status.LOADING ? View.VISIBLE : View.GONE
+                loading ? View.VISIBLE : View.GONE
         );
-        binding.analyzeButton.setEnabled(state.getStatus() != UiState.Status.LOADING);
+        binding.analyzeButton.setEnabled(!loading);
+        binding.exampleSpamButton.setEnabled(!loading);
+        binding.exampleHamButton.setEnabled(!loading);
         binding.errorMessage.setVisibility(View.GONE);
         binding.resultCard.setVisibility(View.GONE);
 
@@ -86,10 +104,19 @@ public final class AnalysisFragment extends Fragment {
                 spam ? R.string.spam_result : R.string.ham_result
         );
         binding.resultLabel.setTextColor(titleColor);
-        String probability = NumberFormat.getPercentInstance(Locale.FRANCE)
-                .format(result.getSpamProbability());
+        double spamScore = result.getSpamProbability();
+        String probability = NumberFormat.getPercentInstance(Locale.FRANCE).format(spamScore);
         binding.resultProbability.setText(
-                getString(R.string.spam_probability, probability)
+                getString(R.string.spam_score, probability)
+        );
+        binding.resultProgress.setIndicatorColor(titleColor);
+        binding.resultProgress.setTrackColor(containerColor);
+        binding.resultProgress.setProgressCompat((int) Math.round(spamScore * 100), true);
+        binding.resultUncertainty.setVisibility(
+                SpamRiskGuidance.needsManualReview(spamScore) ? View.VISIBLE : View.GONE
+        );
+        binding.resultAdvice.setText(
+                spam ? R.string.spam_safety_advice : R.string.ham_safety_advice
         );
         binding.resultCard.setVisibility(View.VISIBLE);
     }
