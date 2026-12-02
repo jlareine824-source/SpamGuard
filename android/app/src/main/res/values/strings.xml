@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+    <string name="analysis_title">Analyser un SMS</string>
+    <string name="analysis_description">Vérifiez si un message ressemble à une arnaque.</string>
+    <string name="message_label">Message à vérifier</string>
+    <string name="message_hint">Collez ou saisissez le SMS ici</string>
+    <string name="message_helper">Le message doit contenir entre 1 et 1 000 caractères.</string>
+    <string name="message_required">Saisissez un message à analyser.</string>
+    <string name="analyze_button">Analyser</string>
+    <string name="analyzing">Analyse en cours…</string>
+    <string name="spam_result">Risque d’arnaque détecté</string>
+    <string name="ham_result">Message probablement normal</string>
+    <string name="spam_probability">%1$s de probabilité de spam</string>
 </resources>

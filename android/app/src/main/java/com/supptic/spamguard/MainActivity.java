@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.supptic.spamguard.ui.analysis.AnalysisFragment;
 import com.supptic.spamguard.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
@@ -14,5 +15,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
+
+        if (savedInstanceState == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragment_container, new AnalysisFragment())
+                    .commit();
+        }
     }
 }
