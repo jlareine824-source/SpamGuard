@@ -11,4 +11,20 @@
     <string name="spam_result">Risque d’arnaque détecté</string>
     <string name="ham_result">Message probablement normal</string>
     <string name="spam_probability">%1$s de probabilité de spam</string>
+    <string name="navigation_analysis">Analyse</string>
+    <string name="navigation_model">Modèle</string>
+    <string name="model_title">À propos du modèle</string>
+    <string name="model_description">Algorithme et mesures d’évaluation fournis par le serveur.</string>
+    <string name="model_metrics_title">Métriques d’évaluation</string>
+    <string name="metric_algorithm">Algorithme</string>
+    <string name="metric_accuracy">Exactitude</string>
+    <string name="metric_precision">Précision spam</string>
+    <string name="metric_recall">Rappel spam</string>
+    <string name="metric_f1">F1 spam</string>
+    <string name="metric_training_count">Messages d’entraînement</string>
+    <string name="metric_test_count">Messages de test</string>
+    <string name="metric_training_date">Date d’entraînement</string>
+    <string name="model_loading">Chargement des informations du modèle…</string>
+    <string name="model_retry">Réessayer</string>
+    <string name="model_not_available">Non communiqué</string>
 </resources>

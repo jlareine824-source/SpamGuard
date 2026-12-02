@@ -32,14 +32,14 @@
             app:counterEnabled="true"
             app:counterMaxLength="1000"
             app:helperText="@string/message_helper"
-            app:hint="@string/message_label">
+            app:hint="@string/message_label"
+            app:placeholderText="@string/message_hint">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/message_input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="top|start"
-                android:hint="@string/message_hint"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="1000"
                 android:minLines="4" />
