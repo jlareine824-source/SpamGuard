@@ -1,0 +1,6 @@
+<resources>
+    <color name="spam_red">#B3261E</color>
+    <color name="spam_red_container">#F9DEDC</color>
+    <color name="ham_green">#146C2E</color>
+    <color name="ham_green_container">#D7F3DC</color>
+</resources>
