@@ -4,23 +4,32 @@ import com.google.gson.annotations.SerializedName;
 
 public final class AnalysisResponse {
     @SerializedName("spam")
-    private boolean spam;
+    private Boolean spam;
 
     @SerializedName("label")
     private String label;
 
     @SerializedName("probabilite_spam")
-    private double spamProbability;
+    private Double spamProbability;
 
     public boolean isSpam() {
-        return spam;
+        return Boolean.TRUE.equals(spam);
     }
 
     public String getLabel() {
         return label;
     }
 
-    public double getSpamProbability() {
+    public Double getSpamProbability() {
         return spamProbability;
+    }
+
+    public boolean hasValidContract() {
+        if (spam == null || label == null || spamProbability == null
+                || !Double.isFinite(spamProbability)
+                || spamProbability < 0.0 || spamProbability > 1.0) {
+            return false;
+        }
+        return spam ? "spam".equals(label) : "ham".equals(label);
     }
 }

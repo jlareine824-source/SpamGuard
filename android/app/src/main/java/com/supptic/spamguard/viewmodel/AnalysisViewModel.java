@@ -36,10 +36,12 @@ public final class AnalysisViewModel extends ViewModel {
                     return;
                 }
                 AnalysisResponse result = response.body();
-                if (response.isSuccessful() && result != null) {
+                if (response.isSuccessful() && result != null && result.hasValidContract()) {
                     state.setValue(UiState.success(result));
                 } else if (response.isSuccessful()) {
-                    state.setValue(UiState.error("L’API a renvoyé une réponse vide."));
+                    state.setValue(UiState.error(
+                            "La réponse de l’API est vide ou ne respecte pas le contrat attendu."
+                    ));
                 } else {
                     state.setValue(UiState.error(ApiErrorMessage.from(response)));
                 }

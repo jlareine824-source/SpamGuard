@@ -7,22 +7,22 @@ public final class ModelMetrics {
     private String algorithm;
 
     @SerializedName("exactitude")
-    private double accuracy;
+    private Double accuracy;
 
     @SerializedName("precision_spam")
-    private double spamPrecision;
+    private Double spamPrecision;
 
     @SerializedName("rappel_spam")
-    private double spamRecall;
+    private Double spamRecall;
 
     @SerializedName("f1_spam")
-    private double spamF1;
+    private Double spamF1;
 
     @SerializedName("nb_entrainement")
-    private int trainingCount;
+    private Integer trainingCount;
 
     @SerializedName("nb_test")
-    private int testCount;
+    private Integer testCount;
 
     @SerializedName("date_entrainement")
     private String trainingDate;
@@ -31,31 +31,46 @@ public final class ModelMetrics {
         return algorithm;
     }
 
-    public double getAccuracy() {
+    public Double getAccuracy() {
         return accuracy;
     }
 
-    public double getSpamPrecision() {
+    public Double getSpamPrecision() {
         return spamPrecision;
     }
 
-    public double getSpamRecall() {
+    public Double getSpamRecall() {
         return spamRecall;
     }
 
-    public double getSpamF1() {
+    public Double getSpamF1() {
         return spamF1;
     }
 
-    public int getTrainingCount() {
+    public Integer getTrainingCount() {
         return trainingCount;
     }
 
-    public int getTestCount() {
+    public Integer getTestCount() {
         return testCount;
     }
 
     public String getTrainingDate() {
         return trainingDate;
+    }
+
+    public boolean hasValidContract() {
+        return algorithm != null && !algorithm.trim().isEmpty()
+                && isMetric(accuracy)
+                && isMetric(spamPrecision)
+                && isMetric(spamRecall)
+                && isMetric(spamF1)
+                && trainingCount != null && trainingCount >= 0
+                && testCount != null && testCount >= 0
+                && trainingDate != null && !trainingDate.trim().isEmpty();
+    }
+
+    private boolean isMetric(Double value) {
+        return value != null && Double.isFinite(value) && value >= 0.0 && value <= 1.0;
     }
 }

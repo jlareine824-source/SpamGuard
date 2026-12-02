@@ -33,10 +33,12 @@ public final class ModelInfoViewModel extends ViewModel {
                     return;
                 }
                 ModelMetrics metrics = response.body();
-                if (response.isSuccessful() && metrics != null) {
+                if (response.isSuccessful() && metrics != null && metrics.hasValidContract()) {
                     state.setValue(UiState.success(metrics));
                 } else if (response.isSuccessful()) {
-                    state.setValue(UiState.error("L’API a renvoyé des métriques vides."));
+                    state.setValue(UiState.error(
+                            "Les métriques reçues sont absentes ou ne respectent pas le contrat attendu."
+                    ));
                 } else {
                     state.setValue(UiState.error(ApiErrorMessage.from(response)));
                 }
