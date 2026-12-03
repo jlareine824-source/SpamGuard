@@ -82,7 +82,7 @@
             app:counterEnabled="true"
             app:counterMaxLength="1000"
             app:helperText="@string/message_helper"
-            app:hint="@string/message_label"
+            android:hint="@string/message_label"
             app:placeholderText="@string/message_hint">
 
             <com.google.android.material.textfield.TextInputEditText
