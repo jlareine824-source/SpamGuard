@@ -22,7 +22,9 @@ spamguardApiBaseUrl=http://192.168.1.10:8000/
 ```
 
 The FastAPI server must be running and listening on port 8000. Local HTTP is
-enabled for this development setup.
+allowed only for the emulator host by default. For a physical device, also add
+the same LAN address as a `<domain>` in
+`app/src/main/res/xml/network_security_config.xml`.
 
 The Android feature branches are stacked so each step builds on the previous
 one: `feature/android-network` → `develop`,

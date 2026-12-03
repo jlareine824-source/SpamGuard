@@ -82,7 +82,7 @@
             app:counterEnabled="true"
             app:counterMaxLength="1000"
             app:helperText="@string/message_helper"
-            app:hint="@string/message_label"
+            android:hint="@string/message_label"
             app:placeholderText="@string/message_hint">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -94,6 +94,14 @@
                 android:maxLength="1000"
                 android:minLines="4" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/paste_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/paste_button" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/analyze_button"
@@ -127,6 +135,7 @@
             android:layout_marginTop="20dp"
             android:visibility="gone"
             app:cardCornerRadius="16dp"
+            app:strokeWidth="1dp"
             app:cardElevation="0dp">
 
             <LinearLayout
@@ -135,11 +144,26 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/result_label"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="?attr/textAppearanceTitleLarge" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/result_icon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/result_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textAppearance="?attr/textAppearanceTitleLarge" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/result_probability"
@@ -147,6 +171,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                <TextView
+                    android:id="@+id/result_confidence"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium" />
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/result_progress"

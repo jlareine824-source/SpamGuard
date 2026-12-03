@@ -4,12 +4,15 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.data.model.ModelMetrics;
 import com.supptic.spamguard.databinding.FragmentModelInfoBinding;
@@ -65,18 +68,34 @@ public final class ModelInfoFragment extends Fragment {
     }
 
     private void showMetrics(ModelMetrics metrics) {
-        binding.algorithmValue.setText(row(R.string.metric_algorithm, metrics.getAlgorithm()));
-        binding.accuracyValue.setText(
-                row(R.string.metric_accuracy, formatPercent(metrics.getAccuracy()))
+        binding.algorithmValue.setText(metrics.getAlgorithm());
+        showMetric(
+                binding.getRoot().findViewById(R.id.tile_accuracy),
+                R.string.metric_accuracy,
+                R.string.metric_accuracy_help,
+                metrics.getAccuracy(),
+                R.color.primary
         );
-        binding.precisionValue.setText(
-                row(R.string.metric_precision, formatPercent(metrics.getSpamPrecision()))
+        showMetric(
+                binding.getRoot().findViewById(R.id.tile_precision),
+                R.string.metric_precision,
+                R.string.metric_precision_help,
+                metrics.getSpamPrecision(),
+                R.color.spam_red
         );
-        binding.recallValue.setText(
-                row(R.string.metric_recall, formatPercent(metrics.getSpamRecall()))
+        showMetric(
+                binding.getRoot().findViewById(R.id.tile_recall),
+                R.string.metric_recall,
+                R.string.metric_recall_help,
+                metrics.getSpamRecall(),
+                R.color.ham_green
         );
-        binding.f1Value.setText(
-                row(R.string.metric_f1, formatPercent(metrics.getSpamF1()))
+        showMetric(
+                binding.getRoot().findViewById(R.id.tile_f1),
+                R.string.metric_f1,
+                R.string.metric_f1_help,
+                metrics.getSpamF1(),
+                R.color.primary_light
         );
         binding.trainingCountValue.setText(
                 row(R.string.metric_training_count, formatCount(metrics.getTrainingCount()))
@@ -87,7 +106,28 @@ public final class ModelInfoFragment extends Fragment {
         binding.trainingDateValue.setText(
                 row(R.string.metric_training_date, metrics.getTrainingDate())
         );
+        binding.sourceValue.setText(R.string.model_dataset_source);
         binding.metricsCard.setVisibility(View.VISIBLE);
+    }
+
+    private void showMetric(
+            View tile,
+            int labelResource,
+            int helpResource,
+            Double value,
+            int colorResource
+    ) {
+        TextView metricValue = tile.findViewById(R.id.metric_value);
+        TextView metricLabel = tile.findViewById(R.id.metric_label);
+        TextView metricHelp = tile.findViewById(R.id.metric_help);
+        LinearProgressIndicator progress = tile.findViewById(R.id.metric_bar);
+
+        metricValue.setText(formatPercent(value));
+        metricLabel.setText(labelResource);
+        metricHelp.setText(helpResource);
+        progress.setIndicatorColor(ContextCompat.getColor(requireContext(), colorResource));
+        progress.setProgressCompat(0, false);
+        progress.setProgressCompat((int) Math.round(value * 100), true);
     }
 
     private String row(int labelResource, String value) {

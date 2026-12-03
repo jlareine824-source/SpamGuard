@@ -1,6 +1,14 @@
 <resources>
     <style name="Theme.SpamGuard" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#2457C5</item>
-        <item name="colorSecondary">#52627A</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorSecondary">@color/primary_light</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorError">@color/spam_red</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/primary</item>
     </style>
 </resources>

@@ -5,5 +5,12 @@
         android:id="@+id/action_historique"
         android:icon="@drawable/ic_history"
         android:title="@string/titre_historique"
-        app:showAsAction="ifRoom" />
+        app:iconTint="@color/on_primary"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_modele"
+        android:icon="@drawable/ic_model"
+        android:title="@string/navigation_model"
+        app:iconTint="@color/on_primary"
+        app:showAsAction="always" />
 </menu>

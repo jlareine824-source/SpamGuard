@@ -1,8 +1,17 @@
 <resources>
-    <color name="spam_red">#B3261E</color>
-    <color name="spam_red_container">#F9DEDC</color>
-    <color name="ham_green">#146C2E</color>
-    <color name="ham_green_container">#D7F3DC</color>
+    <color name="primary">#1E3A8A</color>
+    <color name="primary_light">#3B82F6</color>
+    <color name="primary_container">#DBEAFE</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="background">#F8FAFC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="outline">#CBD5E1</color>
+    <color name="spam_red">#DC2626</color>
+    <color name="spam_red_container">#FEE2E2</color>
+    <color name="ham_green">#16A34A</color>
+    <color name="ham_green_container">#DCFCE7</color>
     <color name="guidance_container">#E8EAF6</color>
     <color name="guidance_text">#283593</color>
 </resources>

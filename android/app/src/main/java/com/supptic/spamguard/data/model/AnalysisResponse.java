@@ -24,6 +24,14 @@ public final class AnalysisResponse {
         return spamProbability;
     }
 
+    public int getConfidence() {
+        if (!hasValidContract()) {
+            throw new IllegalStateException("Cannot calculate confidence for an invalid API response.");
+        }
+        double verdictProbability = isSpam() ? spamProbability : 1.0 - spamProbability;
+        return (int) Math.round(verdictProbability * 100);
+    }
+
     public boolean hasValidContract() {
         if (spam == null || label == null || spamProbability == null
                 || !Double.isFinite(spamProbability)

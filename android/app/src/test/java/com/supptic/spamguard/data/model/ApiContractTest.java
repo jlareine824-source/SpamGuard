@@ -1,6 +1,7 @@
 package com.supptic.spamguard.data.model;
 
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import com.google.gson.Gson;
@@ -33,6 +34,21 @@ public final class ApiContractTest {
 
         assertFalse(missingVerdict.hasValidContract());
         assertFalse(inconsistentVerdict.hasValidContract());
+    }
+
+    @Test
+    public void analysisConfidenceReflectsThePredictedClass() {
+        AnalysisResponse spam = gson.fromJson(
+                "{\"spam\":true,\"label\":\"spam\",\"probabilite_spam\":0.97}",
+                AnalysisResponse.class
+        );
+        AnalysisResponse ham = gson.fromJson(
+                "{\"spam\":false,\"label\":\"ham\",\"probabilite_spam\":0.12}",
+                AnalysisResponse.class
+        );
+
+        assertEquals(97, spam.getConfidence());
+        assertEquals(88, ham.getConfidence());
     }
 
     @Test
