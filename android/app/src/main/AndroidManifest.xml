@@ -7,7 +7,7 @@
         android:theme="@style/Theme.SpamGuard"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -17,6 +17,6 @@
         <activity
             android:name=".ui.HistoriqueActivity"
             android:exported="false"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".ui.MainActivity" />
     </application>
 </manifest>
