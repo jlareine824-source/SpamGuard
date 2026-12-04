@@ -34,7 +34,12 @@ Le découpage est stratifié par langue et classe et garde les groupes de gabari
 français séparés entre entraînement et test. Le modèle retenu est ensuite
 sauvegardé dans `ml/modele/`.
 
-Dernière évaluation (3 décembre 2026) :
+Dernière évaluation (4 décembre 2026) :
+
+| Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
+|---|---:|---:|---:|---:|
+| Naive Bayes | 0,9888 | 0,9900 | 0,9466 | 0,9679 |
+| Régression logistique | 0,9908 | 0,9805 | 0,9663 | 0,9734 |
 
 | Jeu de test | Exactitude | Précision spam | Rappel spam | F1 spam | Exemples |
 |---|---:|---:|---:|---:|---:|
