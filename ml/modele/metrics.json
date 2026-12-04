@@ -1,10 +1,66 @@
 {
-  "algorithme": "Naive Bayes",
-  "exactitude": 0.9874,
-  "precision_spam": 0.9927,
-  "rappel_spam": 0.9128,
-  "f1_spam": 0.951,
-  "nb_entrainement": 4459,
-  "nb_test": 1115,
-  "date_entrainement": "2026-12-02 17:37"
+  "algorithme": "Régression logistique",
+  "exactitude": 0.9908,
+  "precision_spam": 0.9805,
+  "rappel_spam": 0.9663,
+  "f1_spam": 0.9734,
+  "nb_entrainement": 4767,
+  "nb_test": 1192,
+  "date_entrainement": "2026-12-04 06:40",
+  "langues": [
+    "en",
+    "fr"
+  ],
+  "par_langue": {
+    "en": {
+      "exactitude": 0.9893,
+      "precision_spam": 0.968,
+      "rappel_spam": 0.9453,
+      "f1_spam": 0.9565
+    },
+    "fr": {
+      "exactitude": 1.0,
+      "precision_spam": 1.0,
+      "rappel_spam": 1.0,
+      "f1_spam": 1.0
+    }
+  },
+  "matrice_confusion": {
+    "ordre_labels": [
+      "ham",
+      "spam"
+    ],
+    "globale": [
+      [
+        980,
+        4
+      ],
+      [
+        7,
+        201
+      ]
+    ],
+    "par_langue": {
+      "en": [
+        [
+          900,
+          4
+        ],
+        [
+          7,
+          121
+        ]
+      ],
+      "fr": [
+        [
+          80,
+          0
+        ],
+        [
+          0,
+          80
+        ]
+      ]
+    }
+  }
 }
