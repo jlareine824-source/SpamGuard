@@ -1,3 +1,6 @@
+# MEMBRE DU GROUPE
+NGOBOGO JULIE ITT3IR
+MESSI ATANGANA ITT3RC
 # SpamGuard
 
 Détection de SMS frauduleux avec un pipeline scikit-learn exposé par FastAPI.
@@ -5,8 +8,8 @@ L’application Android utilise le package `com.supptic.spamguard`.
 
 ## Utilisateur A — Partie serveur
 
-Le dataset UCI `SMSSpamCollection` est versionné dans `ml/data/`. Sa source et sa
-licence CC BY 4.0 sont indiquées dans [`ml/data/README.md`](ml/data/README.md).
+Les datasets anglais UCI et français synthétique de `ml/data/`, leurs sources,
+licences et limites sont décrits dans [`ml/data/README.md`](ml/data/README.md).
 
 ### Installer et entraîner
 
@@ -19,19 +22,36 @@ pip install -r requirements.txt
 python ml/train.py
 ```
 
-Le script sépare les données en entraînement/test de façon stratifiée, compare
-Naive Bayes et la régression logistique avec TF-IDF, puis sauvegarde le meilleur
-pipeline et ses métriques dans `ml/modele/`.
+Le fichier français déterministe peut être recréé avec
+`python ml/data/generate_french_sms.py`. L'entraînement compare un Naive Bayes et
+une régression logistique avec TF-IDF de mots et de caractères. Les métriques
+globales conservent les clés compatibles avec l'application Android ; les
+résultats par langue et matrices de confusion sont également enregistrés dans
+`ml/modele/metrics.json`. Les scores français portent sur des exemples
+synthétiques et ne représentent pas une validation sur des SMS réels.
 
-Dernière évaluation sur le jeu de test (1 115 SMS) :
+Le découpage est stratifié par langue et classe et garde les groupes de gabarits
+français séparés entre entraînement et test. Le modèle retenu est ensuite
+sauvegardé dans `ml/modele/`.
+
+Dernière évaluation (4 décembre 2026) :
 
 | Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
 |---|---:|---:|---:|---:|
-| Naive Bayes (retenu) | 0,9874 | 0,9927 | 0,9128 | 0,9510 |
-| Régression logistique | 0,9829 | 0,9392 | 0,9329 | 0,9360 |
+| Naive Bayes | 0,9888 | 0,9900 | 0,9466 | 0,9679 |
+| Régression logistique | 0,9908 | 0,9805 | 0,9663 | 0,9734 |
 
-Ces résultats sont ceux de l’exécution du 02/12/2026 ; `metrics.json` est
-regénéré par chaque entraînement.
+| Jeu de test | Exactitude | Précision spam | Rappel spam | F1 spam | Exemples |
+|---|---:|---:|---:|---:|---:|
+| Global | 0,9908 | 0,9805 | 0,9663 | 0,9734 | 1 192 |
+| Français synthétique | 1,0000 | 1,0000 | 1,0000 | 1,0000 | 160 |
+| Anglais UCI | 0,9893 | 0,9680 | 0,9453 | 0,9565 | 1 032 |
+
+Les résultats français évaluent des gabarits synthétiques tenus à l'écart de
+l'entraînement et ne prédisent pas la performance sur des SMS français réels.
+Avant l'ajout du français, le rappel spam anglais était de 0,9128 ; le rappel
+français n'avait pas été mesuré. `metrics.json` est régénéré à chaque
+entraînement.
 
 ### Lancer l’API
 
@@ -53,28 +73,22 @@ Routes disponibles :
 
 ### Limites connues
 
-Le corpus d’entraînement est en anglais ; les SMS frauduleux en français peuvent
-être mal classés. L’historique Android est conservé en mémoire pendant la session
-et disparaît à la fermeture complète de l’application.
+Le corpus français est synthétique et doit être complété par un corpus réel
+licencié avant de tirer des conclusions sur les SMS en français. L’historique
+Android est conservé en mémoire pendant la session et disparaît à la fermeture
+complète de l’application.
 
 ## Utilisateur A — Écran Historique
 
 Les sources Java et ressources de l’écran se trouvent sous
 `android/app/src/main/`. Elles utilisent les contrats de `Analyse`,
-`ReponseAnalyse` et `AnalyseViewModel` décrits dans le TP Partie 2. Le projet
-Android Studio initial et les couches réseau/référentiel de l’étudiant B ne
-figuraient pas dans le dépôt au démarrage ; créer le projet `Empty Views
-Activity` demandé par le TP puis intégrer ces sources après la fusion de
-`feature/android-network`. Pour brancher l’écran :
-
-1. Ajouter une entrée `action_historique` dans `res/menu/menu_main.xml` et
-   ouvrir `HistoriqueActivity` avec un `Intent` dans le listener de la barre
-   d’outils.
-2. Déclarer `.ui.HistoriqueActivity` dans `AndroidManifest.xml` avec
-   `android:exported="false"` et
-   `android:parentActivityName=".ui.MainActivity"`.
-3. Ajouter les dépendances AppCompat, Material Components, Lifecycle et
-   RecyclerView du TP Partie 2.
+`ReponseAnalyse` et `AnalyseViewModel` décrits dans le TP Partie 2. L’entrée
+Historique est branchée depuis la barre d’outils et l’activité est déclarée
+dans le manifeste. Les enregistrements et la commande pour vider l’historique
+utilisent `SpamGuardRepository`; fusionner d’abord la branche
+`feature/android-network`, qui fournit ce dépôt ainsi que l’enregistrement de
+chaque réponse réussie. L’historique est conservé en mémoire pendant la session,
+pas après la fermeture complète de l’application.
 
 ## Questions de cours
 
@@ -88,21 +102,13 @@ Activity` demandé par le TP puis intégrer ces sources après la fusion de
 
 ## GitHub
 
-Après avoir configuré un dépôt GitHub vide comme `origin`, suivre le flux du TP :
-
 ```powershell
-git add .
-git commit -m "chore: structure du projet et dataset SMS Spam Collection"
-git branch -M main
-git push -u origin main
-git checkout -b develop
-git push -u origin develop
-git checkout -b feature/ml-training
+git add android
+git diff --cached --check
+git commit -m "feat(android): écran historique des analyses"
+git push -u origin feature/android-historique
 ```
 
-Après validation du modèle, ouvrir une Pull Request
-`feature/ml-training` → `develop`. Faire ensuite de même avec
-`feature/api`, puis `feature/android-historique` après la fusion des couches
-Android de l’étudiant B. Les branches et Pull Requests doivent être créées sur
-le dépôt GitHub du binôme ; aucun dépôt distant n’était configuré dans ce
-dossier au moment de la préparation.
+Ouvrir ensuite une Pull Request `feature/android-historique` → `develop`.
+Résoudre les éventuels conflits avec les branches Android de l’étudiant B en
+gardant les deux entrées de menu et les deux activités dans le manifeste.

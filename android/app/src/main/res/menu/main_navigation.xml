@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_analysis"
+        android:icon="@drawable/ic_analysis"
+        android:title="@string/navigation_analysis" />
+    <item
+        android:id="@+id/navigation_model"
+        android:icon="@drawable/ic_model"
+        android:title="@string/navigation_model" />
+</menu>
