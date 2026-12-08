@@ -3,14 +3,44 @@
 Open the `android` directory in Android Studio and run the `app` configuration.
 The project targets Java and supports Android 7.0 (API 24) and later.
 
+## Requirements
+
+The Android Gradle Plugin 8.7.3 and Gradle 8.9 require JDK 17. In Android
+Studio, open **Settings > Build, Execution, Deployment > Build Tools > Gradle**
+and select or download **JDK 17** as the Gradle JDK. The system Java version
+can be different; Android Studio must use JDK 17 for this project.
+
 The app provides SMS analysis, a model-metrics screen, and a session-only
 analysis history. The analysis screen also includes sample messages, a visual
 spam score, a near-threshold human-review warning, and tailored safety guidance.
-Start the API from the repository root before testing:
+
+## Build and run
+
+Start the API from the repository root in one PowerShell terminal:
 
 ```powershell
 python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+Check that the API is ready from another terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:8000/api/sante
+```
+
+In a second terminal, set `JAVA_HOME` to your JDK 17 installation, then build
+and test from the Android project directory:
+
+```powershell
+$env:JAVA_HOME = "C:\Path\to\jdk-17"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+Set-Location .\android
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+With an emulator running, use Android Studio's **Run app** action or install
+from the same terminal with `.\gradlew.bat :app:installDebug`. The debug APK is
+created at `android\app\build\outputs\apk\debug\app-debug.apk`.
 
 The default API URL is `http://10.0.2.2:8000/`, which reaches the host computer
 from the Android emulator. For a physical device, add the following property to
@@ -26,8 +56,5 @@ allowed only for the emulator host by default. For a physical device, also add
 the same LAN address as a `<domain>` in
 `app/src/main/res/xml/network_security_config.xml`.
 
-The Android feature branches are stacked so each step builds on the previous
-one: `feature/android-network` → `develop`,
-`feature/android-analyse` → `feature/android-network`, then
-`feature/android-modele` → `feature/android-analyse`. After merging a parent
-branch, retarget the next pull request to `develop`.
+For API setup and model training instructions, see the repository
+[README](../README.md).
