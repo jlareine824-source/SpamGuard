@@ -85,7 +85,7 @@ Avec Retrofit :
 1. Un classificateur qui prédit toujours `ham` peut avoir une exactitude élevée si les SMS légitimes sont majoritaires. Son rappel `spam` reste nul, donc l’exactitude seule masque ses erreurs sur les arnaques.
 2. Pour un filtre anti-arnaque, le rappel `spam` est prioritaire parce qu’un faux négatif laisse passer une fraude. La précision reste nécessaire pour limiter les blocages des SMS légitimes.
 
-## Git
+## GitHub
 
 ```powershell
 git add android

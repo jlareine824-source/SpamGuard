@@ -29,11 +29,17 @@ J’ai envoyé ce texte à `POST /api/analyser`. La réponse HTTP est `200` avec
 | Méthode | URL | Corps envoyé (JSON) | Code HTTP reçu | Réponse (JSON) |
 |---|---|---|---|---|
 | GET | `/api/sante` | Aucun | 200 | `{"statut":"ok"}` |
-| GET | `/api/modele` | Aucun | 200 | Métriques du modèle enregistré |
+| GET | `/api/modele` | Aucun | 200 | `{"algorithme":"Naive Bayes","exactitude":0.9874,"precision_spam":0.9927,"rappel_spam":0.9128,"f1_spam":0.951,"nb_entrainement":4459,"nb_test":1115,"date_entrainement":"2026-11-11 19:17"}` |
 | POST | `/api/analyser` | `{"texte":"Congratulations! You won a free iPhone"}` | 200 | `{"spam":true,"label":"spam","probabilite_spam":0.8867}` |
-| POST | `/api/analyser` | `{"texte":"   "}` | 422 | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
+| POST | `/api/analyser` (texte vide) | `{"texte":"   "}` | 422 | `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` |
 
 Les appels Retrofit sont décrits dans `SpamGuardApiService`. La réponse contenant `spam`, `label` et `probabilite_spam` est représentée par `AnalysisResponse`.
+
+## Partie B : URL et configuration
+
+L’URL de base est `https://spamguard.sikapal.org/`. Elle se termine par `/`, comme l’exige Retrofit. Sans cette barre oblique, Retrofit peut lever une `IllegalArgumentException` lors de la création du client.
+
+L’application vérifie l’état du serveur à la reprise de l’écran principal. `10.0.2.2` permet à l’émulateur Android de joindre l’ordinateur hôte, mais pas à un vrai téléphone. Celui-ci doit utiliser une adresse réseau accessible ou le domaine public en HTTPS.
 
 ## Partie D : erreurs réseau observées
 
