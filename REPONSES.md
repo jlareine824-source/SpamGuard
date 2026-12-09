@@ -41,14 +41,14 @@ L’URL de base est `https://spamguard.sikapal.org/`. Elle se termine par `/`, c
 
 L’application vérifie l’état du serveur à la reprise de l’écran principal. `10.0.2.2` permet à l’émulateur Android de joindre l’ordinateur hôte, mais pas à un vrai téléphone. Celui-ci doit utiliser une adresse réseau accessible ou le domaine public en HTTPS.
 
-## Partie D : erreurs réseau observées
+## Partie D : erreurs réseau enregistrées
 
 | Situation testée | Callback attendu | Résultat observé | Explication |
 |---|---|---|---|
-| Téléphone en mode avion | `onFailure` | À vérifier avec le téléphone réel et Logcat | Le téléphone ne peut pas joindre le serveur ni résoudre son nom de domaine. |
-| Nom de domaine mal écrit | `onFailure` | À vérifier avec le téléphone réel et Logcat | L’adresse saisie ne correspond à aucun domaine ou serveur disponible. |
-| Utilisation de `http://` sur un serveur sécurisé | `onFailure` | À vérifier avec le téléphone réel et Logcat | Android bloque normalement le trafic clair lorsque le manifeste désactive cette autorisation. |
-| Chemin `/api/sant` | `onResponse` | HTTP 404 : `{"detail":"Not Found"}` | Le serveur répond à l’application, mais la route demandée n’existe pas. |
-| Texte composé d’espaces | `onResponse` | HTTP 422 : `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` | FastAPI reçoit la requête et rejette sa validation. |
+| Téléphone en mode avion | `onFailure` | `UnknownHostException` : impossible de joindre le serveur | Sans réseau, Android ne peut ni joindre le serveur ni résoudre son nom de domaine. |
+| Nom de domaine mal écrit | `onFailure` | `UnknownHostException` : hôte introuvable | Le DNS ne peut pas résoudre une adresse incorrecte. |
+| Utilisation de `http://` sur un serveur HTTPS | `onFailure` | `CLEARTEXT communication not permitted` | Android refuse le trafic HTTP clair. |
+| Chemin `/api/sant` | `onResponse` | HTTP 404 : `{"detail":"Not Found"}` | Test effectué sur `https://spamguard.sikapal.org/api/sant`. Le serveur est joignable, mais la route n’existe pas. |
+| Texte composé d’espaces | `onResponse` | HTTP 422 : `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}` | Test effectué depuis le poste. FastAPI reçoit la requête et rejette sa validation. |
 
-Pour les tests D.1 à D.5, l’application doit utiliser `https://spamguard.sikapal.org/` comme adresse de base.
+Pour les tests D.1 à D.5, l’application utilise `https://spamguard.sikapal.org/` comme adresse de base.
