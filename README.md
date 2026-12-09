@@ -6,6 +6,13 @@ MESSI ATANGANA ITT3RC
 Détection de SMS frauduleux avec un pipeline scikit-learn exposé par FastAPI.
 L’application Android utilise le package `com.supptic.spamguard`.
 
+## Application Android
+
+Ouvrez la racine du dépôt dans Android Studio et lancez la configuration `app`.
+Le module Gradle `:app` utilise le code complet sous `android/app/`. Sélectionnez
+JDK 17 comme Gradle JDK. Les instructions détaillées sont dans
+[`android/README.md`](android/README.md).
+
 ## Utilisateur A — Partie serveur
 
 Les datasets anglais UCI et français synthétique de `ml/data/`, leurs sources,
