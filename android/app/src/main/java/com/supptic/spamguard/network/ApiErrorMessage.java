@@ -1,14 +1,12 @@
 package com.supptic.spamguard.network;
 
-import com.google.gson.JsonParseException;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
-import java.net.ConnectException;
-import java.net.SocketTimeoutException;
-import java.net.UnknownHostException;
 
 import okhttp3.ResponseBody;
 import retrofit2.Response;
@@ -29,9 +27,18 @@ public final class ApiErrorMessage {
             if (payload.isJsonObject()) {
                 JsonObject object = payload.getAsJsonObject();
                 JsonElement message = object.get("message");
-                if (message != null && message.isJsonPrimitive()) {
-                    String text = message.getAsString().trim();
-                    if (!text.isEmpty()) {
+                String text = primitiveText(message);
+                if (text != null) {
+                    return text;
+                }
+                JsonElement detail = object.get("detail");
+                text = primitiveText(detail);
+                if (text != null) {
+                    return text;
+                }
+                if (detail != null && detail.isJsonArray()) {
+                    text = validationDetails(detail.getAsJsonArray());
+                    if (text != null) {
                         return text;
                     }
                 }
@@ -43,16 +50,33 @@ public final class ApiErrorMessage {
     }
 
     public static String from(Throwable failure) {
-        if (failure instanceof UnknownHostException || failure instanceof ConnectException) {
-            return "Impossible de joindre l’API. Vérifiez qu’elle est lancée et que son adresse est correcte.";
+        String detail = failure.getMessage();
+        return failure.getClass().getSimpleName()
+                + (detail == null || detail.trim().isEmpty() ? "" : ": " + detail);
+    }
+
+    private static String primitiveText(JsonElement element) {
+        if (element == null || !element.isJsonPrimitive()) {
+            return null;
         }
-        if (failure instanceof SocketTimeoutException) {
-            return "Le délai de réponse de l’API est dépassé. Réessayez.";
+        String text = element.getAsString().trim();
+        return text.isEmpty() ? null : text;
+    }
+
+    private static String validationDetails(JsonArray details) {
+        StringBuilder message = new StringBuilder();
+        for (JsonElement detail : details) {
+            if (!detail.isJsonObject()) {
+                continue;
+            }
+            String item = primitiveText(detail.getAsJsonObject().get("msg"));
+            if (item != null) {
+                if (message.length() > 0) {
+                    message.append("; ");
+                }
+                message.append(item);
+            }
         }
-        String detail = failure.getLocalizedMessage();
-        if (detail == null || detail.trim().isEmpty()) {
-            return "Une erreur réseau empêche de contacter l’API.";
-        }
-        return "Erreur réseau : " + detail;
+        return message.length() == 0 ? null : message.toString();
     }
 }

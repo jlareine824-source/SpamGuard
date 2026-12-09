@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.supptic.spamguard.data.model.AnalysisRequest;
 import com.supptic.spamguard.data.model.AnalysisResponse;
+import com.supptic.spamguard.data.model.EtatServeur;
 import com.supptic.spamguard.data.model.ModelMetrics;
 import com.supptic.spamguard.model.Analyse;
 import com.supptic.spamguard.model.ReponseAnalyse;
@@ -41,6 +42,10 @@ public final class SpamGuardRepository {
 
     public Call<AnalysisResponse> analyze(String text) {
         return api.analyze(new AnalysisRequest(text));
+    }
+
+    public Call<EtatServeur> getHealth() {
+        return api.getHealth();
     }
 
     public Call<ModelMetrics> getModelMetrics() {

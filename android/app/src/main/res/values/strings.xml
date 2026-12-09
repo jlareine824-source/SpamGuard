@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+    <string name="server_checking">Vérification…</string>
+    <string name="server_online">Serveur en ligne</string>
+    <string name="server_offline">Serveur hors ligne</string>
+    <string name="server_offline_with_cause">Serveur hors ligne. Cause : %1$s</string>
     <string name="analysis_title">Analyser un SMS</string>
     <string name="analysis_description">Obtenez un score indicatif et un conseil pour vérifier le message sans risque.</string>
     <string name="privacy_and_language_note">Confidentialité : le texte est envoyé à l’API du projet. N’envoyez jamais de mot de passe, code SMS ou donnée bancaire.\nLimite : le modèle a été entraîné sur des SMS en anglais et peut être moins fiable en français.</string>

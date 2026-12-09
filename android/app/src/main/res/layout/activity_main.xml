@@ -9,9 +9,29 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorSurface"
+        android:background="@color/primary"
         app:title="@string/app_name"
-        app:titleTextColor="?attr/colorOnSurface" />
+        app:titleTextColor="@color/on_primary" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_serveur"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/server_checking"
+            android:textColor="@color/on_primary"
+            app:chipBackgroundColor="@color/on_primary_20"
+            app:chipIcon="@drawable/ic_shield"
+            app:chipIconTint="@color/on_primary"
+            app:chipStrokeWidth="0dp" />
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/fragment_container"
