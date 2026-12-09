@@ -2,7 +2,7 @@
     <string name="app_name">SpamGuard</string>
     <string name="analysis_title">Analyser un SMS</string>
     <string name="analysis_description">Obtenez un score indicatif et un conseil pour vérifier le message sans risque.</string>
-    <string name="privacy_and_language_note">Confidentialité : le texte est envoyé à l’API du projet. N’envoyez jamais de mot de passe, code SMS ou donnée bancaire.\nLimite : le modèle a été entraîné sur des SMS en anglais et peut être moins fiable en français.</string>
+    <string name="privacy_and_language_note">Confidentialité : le texte est envoyé à l’API du projet. N’envoyez jamais de mot de passe, code SMS ou donnée bancaire.\nLimite : les données françaises d’entraînement sont synthétiques. Les résultats ne préjugent pas de la fiabilité sur de vrais SMS en français.</string>
     <string name="examples_title">Faites un essai</string>
     <string name="example_spam_button">Exemple suspect</string>
     <string name="example_ham_button">Exemple normal</string>
@@ -31,7 +31,7 @@
     <string name="model_metrics_title">Métriques d’évaluation</string>
     <string name="model_data_title">Données du modèle</string>
     <string name="model_metrics_guide">Précision spam : fiabilité des alertes. Rappel spam : part des spams détectés. F1 équilibre les deux; l’exactitude seule peut masquer des spams manqués.</string>
-    <string name="model_limitations">Le corpus est en anglais : les résultats en français peuvent être moins fiables. Un score est une aide à la décision, pas une preuve.</string>
+    <string name="model_limitations">Le modèle combine des SMS anglais publics et des exemples français synthétiques. Les scores français ne représentent pas une évaluation sur de vrais SMS. Un score est une aide à la décision, pas une preuve.</string>
     <string name="metric_algorithm">Algorithme</string>
     <string name="metric_accuracy">Exactitude</string>
     <string name="metric_precision">Précision spam</string>
@@ -44,7 +44,7 @@
     <string name="metric_precision_help">Fiabilité des alertes spam</string>
     <string name="metric_recall_help">Part des spams effectivement détectés</string>
     <string name="metric_f1_help">Équilibre entre précision et rappel</string>
-    <string name="model_dataset_source">Source : SMS Spam Collection, Almeida &amp; Hidalgo (2011), UCI Machine Learning Repository, licence CC BY 4.0.</string>
+    <string name="model_dataset_source">Sources : SMS Spam Collection, Almeida &amp; Hidalgo (2011), UCI (CC BY 4.0) pour l’anglais ; exemples français synthétiques générés par le projet.</string>
     <string name="model_loading">Chargement des informations du modèle…</string>
     <string name="model_retry">Réessayer</string>
     <string name="model_not_available">Non communiqué</string>
