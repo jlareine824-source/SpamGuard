@@ -1,17 +1,16 @@
-# MEMBRE DU GROUPE
-NGOBOGO JULIE ITT3IR
-MESSI ATANGANA ITT3RC
 # SpamGuard
 
-Détection de SMS frauduleux avec un pipeline scikit-learn exposé par FastAPI.
-L’application Android utilise le package `com.supptic.spamguard`.
+Projet de détection de SMS frauduleux réalisé par NGOBOGO JULIE (ITT3IR) et MESSI ATANGANA (ITT3RC).
 
-## Utilisateur A — Partie serveur
+L’application Android est située dans `android/` et utilise le package `com.supptic.spamguard`. Le modèle scikit-learn est entraîné dans `ml/train.py` et l’API est développée avec FastAPI dans `api/main.py`.
 
-Les datasets anglais UCI et français synthétique de `ml/data/`, leurs sources,
-licences et limites sont décrits dans [`ml/data/README.md`](ml/data/README.md).
+## Données
 
-### Installer et entraîner
+Le dossier `ml/data/` contient les données anglaises UCI, les données françaises synthétiques et le script de génération. Les détails sont disponibles dans [`ml/data/README.md`](ml/data/README.md).
+
+Les données françaises sont synthétiques. Elles peuvent servir à tester le modèle et l’application, mais pas à mesurer sérieusement ses performances sur de vrais SMS français.
+
+## Installation
 
 Sous Windows PowerShell :
 
@@ -22,19 +21,17 @@ pip install -r requirements.txt
 python ml/train.py
 ```
 
-Le fichier français déterministe peut être recréé avec
-`python ml/data/generate_french_sms.py`. L'entraînement compare un Naive Bayes et
-une régression logistique avec TF-IDF de mots et de caractères. Les métriques
-globales conservent les clés compatibles avec l'application Android ; les
-résultats par langue et matrices de confusion sont également enregistrés dans
-`ml/modele/metrics.json`. Les scores français portent sur des exemples
-synthétiques et ne représentent pas une validation sur des SMS réels.
+Le script compare une régression logistique et un Naive Bayes avec TF-IDF sur les mots et les caractères. Le modèle choisi est enregistré dans `ml/modele/` avec les métriques dans `ml/modele/metrics.json`.
 
-Le découpage est stratifié par langue et classe et garde les groupes de gabarits
-français séparés entre entraînement et test. Le modèle retenu est ensuite
-sauvegardé dans `ml/modele/`.
+Pour recréer le jeu français :
 
-Dernière évaluation (4 décembre 2026) :
+```powershell
+python ml/data/generate_french_sms.py
+```
+
+## Résultats obtenus
+
+Évaluation du 4 décembre 2026 :
 
 | Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
 |---|---:|---:|---:|---:|
@@ -47,77 +44,46 @@ Dernière évaluation (4 décembre 2026) :
 | Français synthétique | 1,0000 | 1,0000 | 1,0000 | 1,0000 | 160 |
 | Anglais UCI | 0,9893 | 0,9680 | 0,9453 | 0,9565 | 1 032 |
 
-Les résultats français évaluent des gabarits synthétiques tenus à l'écart de
-l'entraînement et ne prédisent pas la performance sur des SMS français réels.
-Avant l'ajout du français, le rappel spam anglais était de 0,9128 ; le rappel
-français n'avait pas été mesuré. `metrics.json` est régénéré à chaque
-entraînement.
-
-### Lancer l’API
-
-Après l’entraînement :
+## Lancer l’API
 
 ```powershell
 python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Documentation interactive : <http://localhost:8000/docs>
+Documentation : <http://localhost:8000/docs>
 
-Routes disponibles :
-
-| Méthode | URL | Résultat |
+| Méthode | Route | Résultat |
 |---|---|---|
-| GET | `/api/sante` | `{"statut":"ok"}` |
+| GET | `/api/sante` | État de l’API |
 | GET | `/api/modele` | Métriques enregistrées |
-| POST | `/api/analyser` | Verdict pour `{"texte":"..."}` (1 à 1 000 caractères) |
+| POST | `/api/analyser` | Analyse d’un texte JSON contenant 1 à 1 000 caractères |
 
-### Limites connues
+## Application Android
 
-Le corpus français est synthétique et doit être complété par un corpus réel
-licencié avant de tirer des conclusions sur les SMS en français. L’historique
-Android est conservé en mémoire pendant la session et disparaît à la fermeture
-complète de l’application.
+Les sources se trouvent dans `android/app/src/main/`. `SpamGuardApiService` décrit les appels HTTP, `AnalysisResponse` représente la réponse du serveur, et `SpamGuardRepository` relaye les données vers `AnalyseViewModel` et les écrans.
 
-## Utilisateur A — Écran Historique
+L’adresse du serveur est définie dans `BuildConfig.API_BASE_URL` avec `RetrofitClient`.
 
-Les sources Java et ressources de l’écran se trouvent sous
-`android/app/src/main/`. Elles utilisent les contrats de `Analyse`,
-`ReponseAnalyse` et `AnalyseViewModel` décrits dans le TP Partie 2. L’entrée
-Historique est branchée depuis la barre d’outils et l’activité est déclarée
-dans le manifeste. Les enregistrements et la commande pour vider l’historique
-utilisent `SpamGuardRepository`; fusionner d’abord la branche
-`feature/android-network`, qui fournit ce dépôt ainsi que l’enregistrement de
-chaque réponse réussie. L’historique est conservé en mémoire pendant la session,
-pas après la fermeture complète de l’application.
+### Historique
+
+L’historique est gardé en mémoire pendant l’ouverture de l’application. Une fermeture complète du processus Android efface les analyses. Pour rendre l’historique permanent, il faudrait utiliser une base Room avec SQLite.
+
+### Pourquoi `10.0.2.2` fonctionne dans l’émulateur
+
+L’émulateur Android utilise `10.0.2.2` pour joindre le PC hôte. Ce numéro ne représente pas l’adresse du PC depuis un vrai téléphone. Sur un appareil physique, il faut utiliser l’adresse réseau du serveur ou utiliser l’URL HTTPS déjà hébergée.
+
+### Erreurs HTTP
+
+Avec Retrofit :
+
+- `onResponse` est appelé pour les réponses HTTP, même pour les erreurs 404 ou 422.
+- `onFailure` est appelé lorsqu’il n’y a pas de réponse HTTP, notamment après une coupure réseau ou une erreur DNS.
+- `network_security_config.xml` n’est plus nécessaire pour l’URL hébergée parce qu’elle utilise HTTPS.
 
 ## Questions de cours
 
-1. Un classifieur qui répond toujours `ham` atteint l’exactitude correspondant à
-   la proportion de messages `ham` (environ 87 % dans ce corpus), mais son rappel
-   de la classe `spam` est nul. L’exactitude masque donc l’échec sur la classe
-   minoritaire.
-2. Pour un filtre anti-arnaque, un faux négatif laisse passer une arnaque ; le
-   rappel `spam` est donc à surveiller en priorité, tout en suivant la précision
-   pour éviter de bloquer trop de messages légitimes.
-
-## Questions de compréhension — API hébergée
-
-1. Retrofit adresse une interface qui décrit les routes et leurs contrats. Tant
-   que le serveur hébergé conserve ces routes et le même JSON, changer l’URL de
-   base suffit : Gson reconstruit les mêmes modèles et le ViewModel ainsi que
-   l’interface restent indépendants de l’hôte.
-2. `10.0.2.2` est une adresse spéciale de l’émulateur Android qui redirige vers
-   l’ordinateur hôte. Sur un téléphone réel, elle ne désigne pas le PC ; le
-   téléphone doit joindre une adresse réellement accessible, ici le domaine
-   public en HTTPS.
-3. `onFailure` signifie qu’aucune réponse HTTP exploitable n’a été reçue
-   (DNS, connexion, TLS ou délai dépassé). `onResponse` est appelé dès qu’une
-   réponse HTTP arrive, y compris pour un statut d’erreur comme 404 ou 422.
-4. Une configuration de sécurité réseau peut autoriser le HTTP en clair pour
-   des adresses locales. Cette branche l’autorisait avec
-   `usesCleartextTraffic="true"` dans le manifeste ; cet accès a été retiré.
-   L’API utilisée est en HTTPS, déjà autorisé et vérifié par Android ; seule la
-   permission Internet reste nécessaire.
+1. Un classificateur qui prédit toujours `ham` peut avoir une exactitude élevée si les SMS légitimes sont majoritaires. Son rappel `spam` reste nul, donc l’exactitude seule masque ses erreurs sur les arnaques.
+2. Pour un filtre anti-arnaque, le rappel `spam` est prioritaire parce qu’un faux négatif laisse passer une fraude. La précision reste nécessaire pour limiter les blocages des SMS légitimes.
 
 ## GitHub
 
@@ -127,7 +93,3 @@ git diff --cached --check
 git commit -m "feat(android): écran historique des analyses"
 git push -u origin feature/android-historique
 ```
-
-Ouvrir ensuite une Pull Request `feature/android-historique` → `develop`.
-Résoudre les éventuels conflits avec les branches Android de l’étudiant B en
-gardant les deux entrées de menu et les deux activités dans le manifeste.

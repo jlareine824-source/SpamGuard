@@ -2,9 +2,6 @@ plugins {
     id 'com.android.application'
 }
 
-def apiBaseUrl = providers.gradleProperty('spamguardApiBaseUrl')
-        .getOrElse('https://spamguard.sikapal.org/')
-
 android {
     namespace 'com.supptic.spamguard'
     compileSdk 35
@@ -15,7 +12,7 @@ android {
         targetSdk 34
         versionCode 1
         versionName '1.0'
-        buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
+        buildConfigField 'String', 'API_BASE_URL', "\"https://spamguard.sikapal.org/\""
     }
 
     buildFeatures {
