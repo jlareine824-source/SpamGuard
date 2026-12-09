@@ -51,6 +51,11 @@ network:
 spamguardApiBaseUrl=http://192.168.1.10:8000/
 ```
 
+For a USB-connected phone, add `spamguardApiBaseUrl=http://127.0.0.1:8000/` to
+the local `android/local.properties` file and run
+`adb reverse tcp:8000 tcp:8000`. This forwards the phone's loopback connection
+to the API on the computer without requiring a LAN address.
+
 The FastAPI server must be running and listening on port 8000. Local HTTP is
 allowed only for the emulator host by default. For a physical device, also add
 the same LAN address as a `<domain>` in
