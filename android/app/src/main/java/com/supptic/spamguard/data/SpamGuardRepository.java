@@ -7,6 +7,7 @@ import com.supptic.spamguard.data.model.AnalysisRequest;
 import com.supptic.spamguard.data.model.AnalysisResponse;
 import com.supptic.spamguard.data.model.ModelMetrics;
 import com.supptic.spamguard.model.Analyse;
+import com.supptic.spamguard.model.EtatServeur;
 import com.supptic.spamguard.model.ReponseAnalyse;
 import com.supptic.spamguard.network.RetrofitClient;
 import com.supptic.spamguard.network.SpamGuardApiService;
@@ -71,4 +72,8 @@ public final class SpamGuardRepository {
         }
         HISTORY.postValue(Collections.emptyList());
     }
+    public Call<EtatServeur> verifierServeur() {
+        return api.sante();
+    }
+
 }

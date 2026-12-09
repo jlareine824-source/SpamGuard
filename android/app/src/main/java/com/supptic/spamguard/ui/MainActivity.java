@@ -1,20 +1,25 @@
 package com.supptic.spamguard.ui;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.supptic.spamguard.R;
 import com.supptic.spamguard.databinding.ActivityMainBinding;
+import com.supptic.spamguard.viewmodel.AnalyseViewModel;
 import com.supptic.spamguard.ui.analysis.AnalysisFragment;
 import com.supptic.spamguard.ui.model.ModelInfoFragment;
 
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
+    private AnalyseViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,6 +27,25 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         setSupportActionBar(binding.toolbar);
+        viewModel = new ViewModelProvider(this).get(AnalyseViewModel.class);
+
+        viewModel.getEtatServeur().observe(this, resultat -> {
+            int colorResource;
+            if (resultat == AnalyseViewModel.Etat.CHARGEMENT) {
+                binding.chipServeur.setText("Vérification…");
+                colorResource = R.color.on_primary_20;
+            } else if (resultat == AnalyseViewModel.Etat.EN_LIGNE) {
+                binding.chipServeur.setText("Serveur en ligne");
+                colorResource = R.color.safe;
+            } else {
+                binding.chipServeur.setText("Serveur hors ligne");
+                colorResource = R.color.danger;
+            }
+            binding.chipServeur.setChipBackgroundColor(ColorStateList.valueOf(
+                    ContextCompat.getColor(this, colorResource)));
+        });
+
+        binding.chipServeur.setOnClickListener(v -> viewModel.verifierServeur());
         binding.bottomNavigation.setOnItemSelectedListener(item -> showScreen(item.getItemId()));
 
         if (savedInstanceState == null) {
@@ -65,6 +89,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        viewModel.verifierServeur();
+    }
+
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
@@ -78,4 +108,5 @@ public class MainActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
+   
 }

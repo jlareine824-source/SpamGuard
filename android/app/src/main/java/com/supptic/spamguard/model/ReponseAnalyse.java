@@ -1,5 +1,6 @@
 package com.supptic.spamguard.model;
 
+
 public final class ReponseAnalyse {
     private final boolean spam;
     private final double probabiliteSpam;

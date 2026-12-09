@@ -1,9 +1,12 @@
 package com.supptic.spamguard.network;
 
 import com.supptic.spamguard.BuildConfig;
+import com.supptic.spamguard.model.EtatServeur;
+
 import retrofit2.converter.gson.GsonConverterFactory;
 
 import retrofit2.Retrofit;
+import retrofit2.http.GET;
 
 public final class RetrofitClient {
     private static final SpamGuardApiService API = new Retrofit.Builder()
@@ -19,3 +22,4 @@ public final class RetrofitClient {
         return API;
     }
 }
+

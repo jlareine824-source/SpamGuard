@@ -92,6 +92,18 @@ pas après la fermeture complète de l’application.
 
 ## Questions de cours
 
+### NgoBoGo Julie et Messi Atangana
+
+1. **Pourquoi une seule ligne a-t-elle changé pour passer au serveur ?** L’adresse est définie dans `BuildConfig.API_BASE_URL`. Les modèles, le ViewModel et les écrans ne connaissent pas l’adresse réseau : ils passent tous par `RetrofitClient`, puis par `SpamGuardRepository` et `SpamGuardApiService`. Un changement central évite donc de modifier chaque appel Retrofit.
+
+2. **Pourquoi `10.0.2.2` marchait dans l’émulateur et pas sur un vrai téléphone ?** `10.0.2.2` est un alias fourni par l’émulateur Android pour joindre le PC hôte. Un téléphone physique appartient à son propre réseau Wi-Fi ou mobile et ne connaît pas cet alias privé.
+
+3. **Pourquoi 404 ou 422 produisent-ils `onResponse` ?** `onResponse` est appelé dès que l’API HTTP répond, même si le code est une erreur telle que 404 ou 422. `onFailure` correspond à l’absence de réponse HTTP, par exemple pour une coupure réseau, un DNS inaccessible ou une erreur de transport.
+
+4. **Pourquoi `network_security_config.xml` n’est-il plus nécessaire ?** Le fichier était utile pour autoriser du trafic HTTP clair vers un serveur local. L’application hébergée utilise HTTPS, que Android accepte avec la sécurité réseau standard ; `usesCleartextTraffic` est désactivé dans le manifeste.
+
+### Questions du cours précédent
+
 1. Un classifieur qui répond toujours `ham` atteint l’exactitude correspondant à
    la proportion de messages `ham` (environ 87 % dans ce corpus), mais son rappel
    de la classe `spam` est nul. L’exactitude masque donc l’échec sur la classe

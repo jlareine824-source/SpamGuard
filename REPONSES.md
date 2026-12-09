@@ -34,3 +34,20 @@ La requête POST `/api/analyser` retourne HTTP 200 avec `spam: true`, `label: sp
 
 Interface Java qui décrit les appels : SpamGuardApiService
 Classe Java de la réponse de /api/analyser : AnalysisResponse
+
+## Partie D : erreurs réseau observées
+
+| # | Situation provoquée | Méthode attendue | Résultat obtenu / méthode observée | Explication |
+|---|---|---|---|---|
+| 1 | Téléphone en mode avion | onFailure | **À tester sur le téléphone réel avec Logcat.** Résultat attendu : UnknownHostException ou autre exception réseau. | Le téléphone ne peut joindre ni résoudre le domaine tant que ses réseaux sont désactivés. |
+| 2 | Faute de frappe dans le nom de domaine | onFailure | **À tester sur le téléphone réel avec Logcat.** Résultat attendu : erreur DNS/UnknownHostException. | Le domaine mal orthographié ne correspond à aucun nom connu ou à un enregistrement inaccessible. |
+| 3 | Utilisation de http:// avec le trafic clair désactivé | onFailure | **À tester sur le téléphone réel avec Logcat.** Résultat attendu : CLEARTEXT communication non autorisée. | Le manifeste n’autorise plus le HTTP clair et l’application doit utiliser HTTPS. |
+| 4 | Chemin erroné `/api/sant` | onResponse | HTTP 404, réponse `{"detail":"Not Found"}`. Test effectué depuis le poste sur `https://spamguard.sikapal.org/api/sant` le 9 décembre 2026. | Le serveur a été joint et a répondu que la route n’existe pas. |
+| 5 | Texte composé d’espaces | onResponse | HTTP 422, `{"status":422,"message":"Le texte doit contenir entre 1 et 1000 caractères."}`. Test effectué depuis le poste le 9 décembre 2026. | Le serveur a reçu la requête puis a refusé sa validation côté FastAPI. |
+
+Pendant les tests D.1 à D.5, le code doit être remis à `https://spamguard.sikapal.org/` après chaque modification. Les captures des situations physiques restent à prendre sur un vrai téléphone avec la pastille verte ou rouge.
+
+## Bonus
+
+- Temps de réponse Wi-Fi : **à mesurer sur le téléphone réel**.
+- Temps de réponse 4G : **à mesurer sur le téléphone réel**.

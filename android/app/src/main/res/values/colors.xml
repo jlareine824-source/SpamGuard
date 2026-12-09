@@ -1,4 +1,8 @@
 <resources>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_20">#33FFFFFF</color>
+    <color name="safe">#15803D</color>
+    <color name="danger">#B91C1C</color>
     <color name="spam_red">#B3261E</color>
     <color name="spam_red_container">#F9DEDC</color>
     <color name="ham_green">#146C2E</color>

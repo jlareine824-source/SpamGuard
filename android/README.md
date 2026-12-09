@@ -12,17 +12,10 @@ Start the API from the repository root before testing:
 python -m uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The default API URL is `http://10.0.2.2:8000/`, which reaches the host computer
-from the Android emulator. For a physical device, add the following property to
-`android/gradle.properties`, using the computer's address on the same Wi-Fi
-network:
-
-```properties
-spamguardApiBaseUrl=http://192.168.1.10:8000/
-```
-
-The FastAPI server must be running and listening on port 8000. Local HTTP is
-enabled for this development setup.
+The hosted API is configured in `app/build.gradle` as
+`https://spamguard.sikapal.org/`. The Android app reads this value through
+`BuildConfig.API_BASE_URL` and does not contain Retrofit calls in `MainActivity`.
+Cleartext HTTP is disabled in `AndroidManifest.xml`.
 
 The Android feature branches are stacked so each step builds on the previous
 one: `feature/android-network` → `develop`,
