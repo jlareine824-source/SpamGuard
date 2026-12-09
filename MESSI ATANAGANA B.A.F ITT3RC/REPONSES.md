@@ -21,7 +21,15 @@ L’URL par défaut `https://spamguard.sikapal.org/` est définie dans `android/
 
 Le manifeste garde la permission `INTERNET`. La configuration pour autoriser le HTTP local n’est plus nécessaire avec l’API en HTTPS. Une icône est déclarée dans le manifeste (`@drawable/ic_launcher`).
 
-La compilation est vérifiable dans le projet, mais l’installation et les essais Wi-Fi/4G ainsi que les captures demandées doivent être faits sur un vrai téléphone; ils ne sont pas confirmés ici.
+La compilation debug et les tests unitaires ciblés ont réussi. L’application a été installée et testée sur téléphone en 4G puis en mode avion.
+
+### Captures réalisées sur téléphone
+
+Sur un TECNO BG6 sous Android 13, l’API publique répond en 4G et la pastille devient verte. En mode avion, elle devient rouge. Le mode avion a ensuite été désactivé.
+
+![Serveur en ligne en 4G](capture-serveur-en-ligne.png)
+
+![Serveur hors ligne en mode avion](capture-serveur-hors-ligne.png)
 
 ## Partie C — Vérifier l’état du serveur
 
@@ -33,11 +41,11 @@ La compilation est vérifiable dans le projet, mais l’installation et les essa
 | Succès (`statut` = `ok`) | Serveur en ligne | Vert |
 | Erreur | Serveur hors ligne | Rouge |
 
-À noter : le serveur vérifié renvoie actuellement `{"statut":"ok"}` sans champ `langues`, alors que l’écran vérifie aussi la présence du français avant d’afficher l’état vert. Ce point peut donc afficher un avertissement au lieu du vert attendu.
+À noter : le serveur renvoie actuellement `{"statut":"ok"}` sans champ `langues`. L’état « ok » confirme que le serveur répond et la pastille est verte; la page Modèle indique séparément que les langues ne sont pas communiquées par l’API.
 
 ## Partie D — Erreurs réseau
 
-Les messages exacts peuvent varier selon Android. Les erreurs réseau ci-dessous sont les résultats attendus; les essais sur téléphone ne sont pas confirmés ici.
+Le mode avion a été testé sur téléphone : la pastille passe au rouge. Les autres cas ci-dessous sont les résultats attendus, pas des essais réalisés sur le téléphone. Les messages exacts peuvent varier selon Android.
 
 | Situation | Méthode appelée | Message ou exception attendue | Explication |
 |---|---|---|---|
