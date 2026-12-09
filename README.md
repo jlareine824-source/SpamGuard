@@ -100,6 +100,25 @@ pas après la fermeture complète de l’application.
    rappel `spam` est donc à surveiller en priorité, tout en suivant la précision
    pour éviter de bloquer trop de messages légitimes.
 
+## Questions de compréhension — API hébergée
+
+1. Retrofit adresse une interface qui décrit les routes et leurs contrats. Tant
+   que le serveur hébergé conserve ces routes et le même JSON, changer l’URL de
+   base suffit : Gson reconstruit les mêmes modèles et le ViewModel ainsi que
+   l’interface restent indépendants de l’hôte.
+2. `10.0.2.2` est une adresse spéciale de l’émulateur Android qui redirige vers
+   l’ordinateur hôte. Sur un téléphone réel, elle ne désigne pas le PC ; le
+   téléphone doit joindre une adresse réellement accessible, ici le domaine
+   public en HTTPS.
+3. `onFailure` signifie qu’aucune réponse HTTP exploitable n’a été reçue
+   (DNS, connexion, TLS ou délai dépassé). `onResponse` est appelé dès qu’une
+   réponse HTTP arrive, y compris pour un statut d’erreur comme 404 ou 422.
+4. Une configuration de sécurité réseau peut autoriser le HTTP en clair pour
+   des adresses locales. Cette branche l’autorisait avec
+   `usesCleartextTraffic="true"` dans le manifeste ; cet accès a été retiré.
+   L’API utilisée est en HTTPS, déjà autorisé et vérifié par Android ; seule la
+   permission Internet reste nécessaire.
+
 ## GitHub
 
 ```powershell

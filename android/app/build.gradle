@@ -3,7 +3,7 @@ plugins {
 }
 
 def apiBaseUrl = providers.gradleProperty('spamguardApiBaseUrl')
-        .getOrElse('http://10.0.2.2:8000/')
+        .getOrElse('https://spamguard.sikapal.org/')
 
 android {
     namespace 'com.supptic.spamguard'
